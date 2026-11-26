@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hass Avocado: From Seed to Harvest</title>
+<meta name="description" content="A step-by-step guide to growing Hass avocados, from rootstock seed to export-ready fruit.">
+<meta name="theme-color" content="#1F3A14">
+<style>
+/* ===== 1. TOKENS ===== */
+:root{--green:#1F3A14;--flesh:#E4EBB5;--lime:#8FB339;--bg:#F4F1E4;--card:#FFFEF9;--text:#241810;--muted:#5c5046;--accent:#B2461C;--line:#E2DCC4;--band:#1F3A14;--bandtext:#F6F3E6;--onaccent:#fff;--selbg:#1F3A14;--seltext:#fff;--glow:#E4EBB5;--shadow:0 8px 30px rgba(43,29,20,.08);--r:24px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0D09;--card:#1A150F;--lime:#B5D45A;--text:#f1ece0;--muted:#bdb2a3;--accent:#E0A55A;--line:#3a3027;--band:#1d2f13;--onaccent:#15110d;--selbg:#E4EBB5;--seltext:#2B1D14;--glow:#2c3a17;--shadow:0 8px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F0D09;--card:#1A150F;--lime:#B5D45A;--text:#f1ece0;--muted:#bdb2a3;--accent:#E0A55A;--line:#3a3027;--band:#1d2f13;--onaccent:#15110d;--selbg:#E4EBB5;--seltext:#2B1D14;--glow:#2c3a17;--shadow:0 8px 30px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,7vw,4.6rem)}h2{font-size:clamp(1.8rem,4.5vw,2.8rem);letter-spacing:-.01em}h3{font-size:1.25rem}
+p{margin:0 0 1em}a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:40;background:var(--accent);color:var(--onaccent);padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none}
+.skip:focus{top:calc(8px + env(safe-area-inset-top,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.alt{background:color-mix(in srgb,var(--card) 90%,transparent)}
+.read{max-width:68ch}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+.eyebrow::before{content:"";display:inline-block;width:28px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;transition:transform .25s,border-color .25s}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid>.card:hover{transform:translateY(-4px);border-color:var(--lime)}
+.band{background:radial-gradient(ellipse at 15% 0,color-mix(in srgb,var(--lime) 22%,transparent) 0,transparent 55%),linear-gradient(160deg,var(--band),color-mix(in srgb,var(--band) 70%,#000));color:var(--bandtext)}
+.band .eyebrow{color:var(--flesh)}.band .muted{color:#d7dfc0}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--accent);color:var(--onaccent);font:700 1rem inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer;transition:transform .2s;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 32%,transparent)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:600;box-shadow:none}
+.btn[disabled]{opacity:.4;cursor:default;transform:none;box-shadow:none}
+.band .btn:not(.ghost){background:var(--flesh);color:#2B1D14;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+
+/* ===== 2. PAGE-WIDE BACKGROUND SLIDESHOW ===== */
+.bgshow{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bgshow::after,.slides::after{content:"";position:absolute;inset:0}
+.bgshow::after{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.slides{position:absolute;inset:0;z-index:0;overflow:hidden}
+.slides::after{background:linear-gradient(color-mix(in srgb,var(--bg) 72%,transparent),color-mix(in srgb,var(--bg) 88%,transparent) 70%,var(--bg))}
+.sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.04);transition:opacity 1.6s,transform 10s linear}
+.sl.on{opacity:1;transform:scale(1.14)}
+
+/* ===== 3. NAV + PROGRESS ===== */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:64px}
+.logo{font-family:Georgia,serif;font-weight:700;text-decoration:none;white-space:nowrap}
+nav{flex:1;overflow-x:auto;display:flex;gap:4px;scrollbar-width:none}
+nav a{padding:10px 12px;text-decoration:none;white-space:nowrap;border-radius:999px;font-size:.92rem;color:var(--muted)}
+nav a:hover{background:var(--line);color:var(--text)}
+nav a[aria-current]{background:var(--selbg);color:var(--seltext)}
+#theme{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:1.1rem}
+#progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--accent)}
+
+/* ===== 4. HERO ===== */
+.hero{position:relative;overflow:hidden;padding:72px 0 96px}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:32px;align-items:center;grid-template-columns:1fr}
+.hero-img{width:min(320px,70vw);aspect-ratio:1;margin:auto;animation:sway 14s ease-in-out infinite;filter:drop-shadow(0 20px 25px rgba(43,29,20,.3));border-radius:50%;object-fit:cover;border:6px solid var(--flesh)}
+@keyframes sway{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-10px)}}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.2fr .8fr}}
+.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.25;z-index:0}
+.leaf{position:absolute;width:56px;opacity:.45;animation:float 9s ease-in-out infinite;z-index:1}
+@keyframes float{50%{transform:translateY(-26px) rotate(16deg)}}
+.hl span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(8px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.13s)}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.panel-in{animation:rise .6s both}
+
+/* ===== 5. JOURNEY STEPPER ===== */
+.stepper{display:grid;gap:18px;grid-template-columns:1fr}
+.steps{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.steps button{flex:0 0 auto;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font:inherit;font-size:.92rem}
+.steps button[aria-selected="true"]{background:var(--selbg);color:var(--seltext);border-color:var(--selbg);font-weight:700}
+.badge{display:inline-block;background:var(--flesh);color:#2B1D14;border-radius:999px;padding:2px 14px;font-weight:600;font-size:.85rem}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+.two h4{margin:0 0 6px;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+ul{padding-left:1.1em;margin:0}li{margin-bottom:.4em}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+@media(min-width:900px){.stepper{grid-template-columns:260px 1fr}.steps{flex-direction:column;overflow:visible;position:sticky;top:calc(88px + env(safe-area-inset-top,0px));align-self:start}.steps button{text-align:left;border-radius:16px}}
+
+/* ===== 6. MEDIA + GRAFT ===== */
+.media{margin:0 0 18px;border-radius:18px;overflow:hidden;background:#1d2f13;position:relative;aspect-ratio:16/9}
+.media img,.media video,.media svg{width:100%;height:100%;object-fit:cover;display:block}
+.media figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 14px 8px;font-size:.8rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.kb{animation:kb 16s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+@keyframes kb{to{transform:scale(1.12) translate(-2%,-2%)}}
+.graft{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));counter-reset:g;margin:24px 0 0;padding:0}
+.graft li{list-style:none;counter-increment:g;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:20px;padding:20px;position:relative;margin:0;overflow:hidden}
+.graft li::before{content:counter(g);position:absolute;left:30px;top:30px;z-index:2;width:40px;height:40px;border-radius:50%;background:var(--flesh);color:#2B1D14;display:grid;place-items:center;font:700 1.2rem Georgia,serif;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.graft .media{margin:-20px -20px 16px;border-radius:0}
+
+/* ===== 7. SEASONS, TOOLS, FACTS, FAQ ===== */
+.season h3{color:var(--accent)}
+.season,.fact{border-top:4px solid var(--lime)}
+.season .badge{background:var(--green);color:#fff}
+.tool{padding:0;overflow:hidden}
+.ti{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--flesh),#9fb86a);display:grid;place-items:center}
+.ti svg{width:56px;height:56px;stroke:#1F3A14;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ti img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tool:hover .ti img{transform:scale(1.07)}
+.tb{padding:16px 18px 20px}.tb h3{margin:0 0 4px}.tb p{margin:0;font-size:.92rem}
+.fact{text-align:center}.fact b{display:block;font:700 2.4rem Georgia,serif;color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;padding:0 20px}
+summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:600;list-style:none;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:1.5rem;color:var(--accent)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted)}
+.safety{border-left:6px solid var(--accent);background:var(--card);border-radius:16px;padding:18px 22px;margin-top:28px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+input[type=email]{flex:1 1 240px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid transparent;font:inherit;background:#fff;color:#2B1D14}
+footer{padding:40px 0;font-size:.9rem;background:#2B1D14;color:#d9cfc0}
+footer a{color:var(--flesh)}
+
+/* ===== 8. MOTION ===== */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv,.hl span{opacity:1;transform:none;filter:none}.sl.on{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="bgshow" id="bgshow" aria-hidden="true"></div>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#top">🥑 Hass Journey</a>
+  <nav aria-label="Main" id="nav">
+   <a href="#meet">Meet the Hass</a><a href="#journey">Journey</a><a href="#graft">Grafting</a><a href="#year">Year</a><a href="#tools">Tools</a><a href="#facts">Facts</a><a href="#faq">FAQ</a>
+  </nav>
+  <button id="theme" aria-label="Toggle light and dark theme">◐</button>
+ </div>
+ <div id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top" tabindex="-1">
+<section class="hero">
+ <div class="slides" id="heroShow" aria-hidden="true"></div>
+ <video class="bgvid" id="heroVid" muted loop playsinline aria-hidden="true" hidden></video>
+ <svg class="leaf" style="left:5%;top:16%" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21C3 9 11 3 21 3c0 10-6 18-18 18z" fill="#2E4A1F"/></svg>
+ <svg class="leaf" style="right:8%;bottom:10%;animation-delay:-4s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21C3 9 11 3 21 3c0 10-6 18-18 18z" fill="#6d8a3a"/></svg>
+ <div class="wrap">
+  <div>
+   <p class="eyebrow">The complete grower’s guide</p>
+   <h1>From a single seed to a perfect Hass.</h1>
+   <p class="read muted" style="font-size:1.2rem">Eleven stages, one clear path: learn how the world’s favourite avocado is grown, grafted, harvested and shipped.</p>
+   <a class="btn" href="#journey">Start the journey</a>
+  </div>
+  <img class="hero-img" src="media/image21.jpeg" alt="A halved Hass avocado with its seed">
+ </div>
+</section>
+
+<section id="meet">
+ <div class="wrap">
+  <p class="eyebrow rv">Meet the Hass</p>
+  <h2 class="rv">One backyard tree became a global fruit.</h2>
+  <p class="read rv">In the 1920s, California postman <b>Rudolph Hass</b> planted seeds in La Habra Heights and kept one unusual seedling. Its fruit was rich and creamy, and it kept well. It was patented in 1935, and every Hass tree today descends from that “mother tree” by grafting.</p>
+  <div class="grid">
+   <div class="card rv"><h3>Why it dominates</h3><p>Thick, pebbly skin protects the fruit in shipping, it stores well, and it fruits reliably. These traits suit export markets.</p></div>
+   <div class="card rv"><h3>Flavour &amp; look</h3><p>Nutty, buttery and creamy. The skin turns from green to <b>dark purple-black</b> as it ripens, but colour alone is not a maturity test.</p></div>
+   <div class="card rv"><h3>Nutrition highlights</h3><p>Rich in <b>monounsaturated fats</b>, fibre, potassium, folate and vitamin K, and low in sugar.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="journey" class="band">
+ <div class="wrap">
+  <p class="eyebrow">The growing journey</p>
+  <h2>Eleven stages. Pick one.</h2>
+  <p class="muted read">Durations are typical and vary by climate, altitude and country. Ask your local extension service.</p>
+  <div class="stepper" style="margin-top:28px">
+   <div class="steps" role="tablist" aria-label="Growing stages" id="steps"></div>
+   <div class="card" id="panel" role="tabpanel" style="color:var(--text)"></div>
+  </div>
+ </div>
+</section>
+
+<section id="graft">
+ <div class="wrap">
+  <p class="eyebrow">Stage 3 in detail</p>
+  <h2>Grafting a Hass scion, step by step</h2>
+  <p class="read">A Hass grown from seed will not match its parent, so every commercial tree is a <b>graft</b>: a Hass top (scion) on a seedling rootstock.</p>
+  <ol class="graft" id="graftList"></ol>
+ </div>
+</section>
+
+<section id="year" class="alt">
+ <div class="wrap">
+  <p class="eyebrow">Year at a glance</p>
+  <h2>Tasks by season</h2>
+  <p class="muted read">Months differ by hemisphere and climate, so this view follows the tree’s cycle rather than the calendar.</p>
+  <div class="grid" id="seasons"></div>
+ </div>
+</section>
+
+<section id="tools">
+ <div class="wrap">
+  <p class="eyebrow">Tools and inputs</p>
+  <h2>What you will need</h2>
+  <div class="grid" id="toolGrid"></div>
+  <div class="safety rv"><b>Safety and responsible use.</b> Grafting knives and secateurs are very sharp: cut away from your body and keep blades clean. Read and follow every pesticide label, wear the protective gear it requires, respect re-entry and pre-harvest intervals, and use only products registered in your country.</div>
+ </div>
+</section>
+
+<section id="facts" class="alt">
+ <div class="wrap">
+  <p class="eyebrow">Quick facts</p>
+  <h2>Numbers to plan with</h2>
+  <div class="grid">
+   <div class="card fact rv"><b>3–5</b>years to first fruit (grafted trees)</div>
+   <div class="card fact rv"><b>100–280</b>trees per hectare, by spacing</div>
+   <div class="card fact rv"><b>8–20 t</b>per hectare once mature</div>
+   <div class="card fact rv"><b>Thirsty</b>water use is high: ask locally for your climate</div>
+  </div>
+  <p class="muted" style="margin-top:14px;font-size:.9rem">All figures are typical and vary by region, variety management and climate. They are guides, not guarantees.</p>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap read" id="faqList">
+  <p class="eyebrow">FAQ</p><h2>Practical questions</h2>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Grow with us.</h2>
+  <p class="muted read">Seasonal reminders and growing tips, straight to your inbox.</p>
+  <form id="news" novalidate>
+   <label for="email" style="position:absolute;left:-9999px">Email address</label>
+   <input id="email" type="email" placeholder="you@farm.com" required autocomplete="email">
+   <button class="btn" type="submit">Subscribe</button>
+  </form>
+  <p id="msg" role="status" style="min-height:1.7em;color:var(--flesh)"></p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><a href="mailto:hello@example.com">hello@example.com</a> · <a href="#">Facebook</a> · <a href="#">Instagram</a></p>
+  <p>Written by [Agronomy writer name]. Designed for farmers, students and curious eaters. General guidance only: follow local agronomic advice.</p>
+ </div>
+</footer>
+
+<script>
+/* ===== DATA ===== */
+const STAGES=[
+{t:"Seed & rootstock",d:"6–8 weeks to germinate",s:"Rootstock seeds give the tree its roots. A Hass seed will not grow a Hass tree, because seedlings vary widely, so the seed is only a base for grafting.",a:["Use fresh seed from healthy, disease-tolerant rootstock trees","Wash off flesh and sow with the pointed end up","Use clean, well-drained media","Ask your nursery for Phytophthora-tolerant rootstocks"],m:["Letting seed dry out","Using seed from unhealthy trees","Assuming the seedling will bear Hass fruit"]},
+{t:"Nursery",d:"6–12 months",s:"Seedlings need steady moisture, partial shade and clean media to grow strong, disease-free roots.",a:["Water little and often, never soggy","Give 30–50% shade at first","Harden off by gradually adding sun","Keep the nursery clean and pest-free"],m:["Overwatering","Bags that let roots coil","Skipping hardening off"]},
+{t:"Grafting",d:"3–4 months to take and grow",s:"Joining Hass scion wood to rootstock gives true-to-type fruit. See the step-by-step guide below.",a:["Use healthy scion wood with plump buds","Make clean, quick cuts","Wrap tightly and keep dry","Check for take after a few weeks"],m:["Dirty tools","Old or dry scion wood","Loose wrapping"]},
+{t:"Site & soil",d:"Plan before planting",s:"Avocados need frost-free, well-drained sites. Waterlogged soil invites Phytophthora root rot, the main killer.",a:["Choose a site suited to your region’s climate and altitude","Test soil pH (slightly acidic is usually best)","Check drainage after heavy rain","Plan windbreaks"],m:["Planting in low, wet ground","Ignoring wind and frost","Skipping soil tests"]},
+{t:"Planting",d:"Day of planting, then ongoing care",s:"Plant high, mound and mulch. Good spacing keeps trees productive for decades.",a:["Plant on a mound for drainage","Keep the graft union above soil","Mulch, leaving a gap at the trunk","Stake and water in well"],m:["Planting too deep","Mulch against the trunk","Spacing too tight"]},
+{t:"Irrigation & nutrition",d:"Every season",s:"Young trees need frequent light watering. Mature trees need deep, steady water, plus balanced feeding.",a:["Use drip or micro-sprinklers","Water to the weather and growth stage","Follow a leaf- and soil-test-based programme","Watch zinc and boron"],m:["Overwatering","Over-fertilising","Ignoring micronutrients"]},
+{t:"Pruning & canopy",d:"Yearly",s:"Shape young trees early, then keep height manageable and let light into the canopy.",a:["Pinch tips to build branching","Open the canopy for light","Remove dead or crossing wood","Prune after harvest, not in stress periods"],m:["Heavy pruning at once","Dirty secateurs","Letting trees grow too tall"]},
+{t:"Flowering & fruit set",d:"Weeks to months",s:"Hass is protogynous: each flower opens as female, then male, on separate days. Bees help, and many flowers drop, so few set fruit.",a:["Provide bees or hives in bloom","Plant compatible companion varieties if advised locally","Reduce stress during flowering","Avoid spraying bees at bloom"],m:["Spraying at bloom","No pollinators","Water stress in flower"]},
+{t:"Pests & diseases",d:"Ongoing",s:"Prevention first: good drainage, healthy roots, clean tools, regular scouting. Treat only when needed.",a:["Scout weekly","Watch for Phytophthora, anthracnose, thrips, mites, fruit flies","Use integrated pest management","Follow labels and local rules"],m:["Spraying by calendar","Poor drainage","Ignoring early signs"]},
+{t:"Harvest",d:"Months after fruit set, varies",s:"Hass colour is not a maturity test. Use dry matter content tested to your market’s standard.",a:["Test dry matter before picking","Clip fruit with a short stalk left on","Pick in cool, dry hours","Handle gently in clean bins"],m:["Picking by colour","Pulling fruit off","Bruising or leaving fruit in the sun"]},
+{t:"Post-harvest",d:"Days to weeks",s:"Cool fast, sort and grade, pack carefully, and manage ripening for your market.",a:["Cool fruit quickly","Sort by size and quality","Pack to avoid bruising","Keep a steady cold chain for export"],m:["Delays before cooling","Rough handling","Ripening too early"]}
+];
+const GRAFT=[["Select scion wood","Choose mature, healthy Hass shoots with plump, dormant buds."],["Prepare rootstock","Cut the rootstock cleanly at a suitable height on a vigorous stem."],["Cut the scion","Shape a clean wedge (cleft) or matching slope (side-veneer)."],["Join","Match the cambium (green layer) edges of scion and rootstock."],["Wrap","Seal with budding tape so the join is snug and waterproof."],["Aftercare & check","Shade, protect from water in the join, and check for new buds in weeks."]];
+const SEASONS=[["Cool / rest","Prune, repair irrigation, soil and leaf tests, plan planting."],["Pre-flowering","Feed to plan, check drainage, prepare bees and hives."],["Flowering & set","Protect pollinators, keep water steady, scout pests."],["Fruit growth & harvest","Irrigate deeply, test maturity, pick, cool and pack."]];
+/* [name, fallback icon path, short note, photo]. Photos are image22–image29 in your media folder. */
+const TOOLS=[
+["Grafting knife","M4 20L18 6l2 2L6 22z","Razor-sharp, single-bevel blade for clean cuts.","media/image22.jpeg"],
+["Budding tape","M4 12a8 8 0 1016 0 8 8 0 10-16 0M12 8v8","Stretchy, waterproof wrap that holds the join.","media/image23.jpeg"],
+["Secateurs","M6 4l12 14M18 4L6 18","For pruning and cutting scion wood.","media/image24.jpeg"],
+["Drip lines","M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z","Steady, efficient water at the root zone.","media/image25.jpeg"],
+["Mulch","M3 18h18M5 14h14M8 10h8","Keeps soil cool, moist and weed-free.","media/image26.jpeg"],
+["Soil pH kit","M9 3h6v6l4 9H5l4-9z","Check acidity before and after planting.","media/image27.jpeg"],
+["Stakes & ties","M12 2v20M8 8h8","Support young trees against wind.","media/image28.jpeg"],
+["Picking clippers","M4 6l8 8M20 6l-8 8M12 14v8","Clip fruit with a short stalk left on.","media/image29.jpeg"]];
+const FAQ=[["Can I grow a Hass from seed?","You can, but the tree will not be Hass. Seedlings vary, so use grafted trees for true-to-type fruit."],["How long until I get fruit?","Grafted trees often fruit in 3–5 years, depending on climate and care."],["What kills avocado trees most?","Waterlogging and Phytophthora root rot. Drainage is your first defence."],["Do I need two varieties?","Hass flowers on its own, but companion varieties can improve fruit set in some regions. Ask locally."],["Why do so many flowers drop?","Avocados produce huge numbers of flowers and keep only a small share as fruit. This is normal."],["How do I know when to harvest?","Test dry matter content. Colour does not show maturity for Hass."],["Why does fruit not ripen on the tree?","Avocado fruit softens only after picking. You can leave mature fruit hanging for a while."],["What altitude is best?","It varies by country and latitude. Check what works for neighbouring Hass farms."],["Should I use fertiliser?","Use leaf and soil tests to guide you, and watch zinc and boron."],["How do I store avocados?","Keep cool until sale; ripen at room temperature, then chill ripe fruit."]];
+
+/* ===== MEDIA CONFIG =====
+   Put files in a "media" folder next to this HTML file. Empty slot = animated illustration.
+   hero / bg = slideshow image lists (add or remove as many as you like). */
+const MEDIA={
+  hero:["media/image1.jpeg","media/image10.jpeg","media/image12.jpeg","media/image7.jpeg"],   // hero slideshow
+  bg:["media/image20.jpg","media/image6.jpeg","media/image8.jpeg","media/image9.jpeg"],        // page-wide slideshow
+  heroVideo:"media/image2.mp4",   // optional hero video (hides itself if missing)
+  stage:[
+    {src:"media/image3.jpeg",alt:"Seed germination",credit:"Photo: Example"},
+    {src:"media/image4.jpeg",alt:"Nursery seedlings",credit:"Photo: Example"},
+    {src:"media/image5.jpeg",alt:"Grafting process",credit:"Photo: Example"},
+    {src:"media/image6.jpeg",alt:"Site and soil",credit:"Photo: Example"},
+    {src:"media/image7.jpeg",alt:"Planting avocado tree",credit:"Photo: Example"},
+    {src:"media/image8.jpeg",alt:"Irrigation system",credit:"Photo: Example"},
+    {src:"media/image9.jpeg",alt:"Pruning canopy",credit:"Photo: Example"},
+    {src:"media/image10.jpeg",alt:"Flowering avocado",credit:"Photo: Example"},
+    {src:"media/image11.jpeg",alt:"Pest scouting",credit:"Photo: Example"},
+    {src:"media/image12.jpeg",alt:"Harvesting avocados",credit:"Photo: Example"},
+    {src:"media/image13.jpeg",alt:"Post-harvest packing",credit:"Photo: Example"}
+  ],
+  graft:[
+    {src:"media/image14.jpeg",alt:"Select scion wood",credit:"Photo: Example"},
+    {src:"media/image15.jpeg",alt:"Prepare rootstock",credit:"Photo: Example"},
+    {src:"media/image16.jpeg",alt:"Cut the scion",credit:"Photo: Example"},
+    {src:"media/image17.jpeg",alt:"Join scion and rootstock",credit:"Photo: Example"},
+    {src:"media/image18.jpeg",alt:"Wrap the graft",credit:"Photo: Example"},
+    {src:"media/image19.jpeg",alt:"Aftercare and check",credit:"Photo: Example"}
+  ]
+};
+const EM={stage:["🌱","🪴","✂️","⛰️","🕳️","💧","🌿","🐝","🔍","🧺","📦"],graft:["🌳","🔪","📐","🔗","🎞️","👀"]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function scene(e,n){return `<svg viewBox="0 0 320 180" role="img" aria-label="Illustration"><defs><linearGradient id="g${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4EBB5"/><stop offset="1" stop-color="#9fb86a"/></linearGradient></defs><rect width="320" height="180" fill="url(#g${n})"/><circle cx="260" cy="40" r="20" fill="#f3d27a"/><g class="kb"><path d="M0 140Q80 100 160 130T320 120V180H0z" fill="#2E4A1F"/><path d="M0 160Q100 130 200 155T320 150V180H0z" fill="#2B1D14" opacity=".85"/></g><text x="160" y="122" text-anchor="middle" font-size="60">${e}</text></svg>`}
+/* image with graceful fallback to the illustration if the file is missing */
+function mediaFor(k,i){const m=(MEDIA[k]||[])[i],fb=scene(EM[k][i],k+i);let h=fb;
+ if(m&&m.src){const src=esc(m.src.trim());
+  h=m.video?`<video src="${src}" ${m.poster?`poster="${esc(m.poster.trim())}"`:""} autoplay muted loop playsinline controls></video>`
+   :`<img class="kb" src="${src}" alt="${esc(m.alt||"")}" loading="lazy" onerror="this.outerHTML=decodeURIComponent('${encodeURIComponent(fb)}')">`}
+ return `<figure class="media">${h}${m&&m.credit?`<figcaption>${esc(m.credit)}</figcaption>`:""}</figure>`}
+
+/* ===== SLIDESHOWS ===== */
+function slideshow(box,list,ms){
+ list=(list||[]).filter(Boolean);
+ box.innerHTML=list.map((s,i)=>`<div class="sl${i?"":" on"}" style="background-image:url('${esc(s.trim())}')"></div>`).join("");
+ const el=[...box.children];if(el.length<2)return;let k=0;
+ setInterval(()=>{if(document.hidden)return;el[k].classList.remove("on");k=(k+1)%el.length;el[k].classList.add("on")},ms)}
+slideshow($("#bgshow")||document.getElementById("bgshow"),MEDIA.bg,9000);
+slideshow(document.getElementById("heroShow"),MEDIA.hero,6000);
+
+/* ===== RENDER ===== */
+function $(s){return document.querySelector(s)}
+const li=a=>a.map(x=>"<li>"+x+"</li>").join("");
+const steps=$("#steps"),panel=$("#panel"),N=STAGES.length;let cur=0;
+function center(c,b){if(c.scrollWidth>c.clientWidth)c.scrollLeft+=b.getBoundingClientRect().left-c.getBoundingClientRect().left-(c.clientWidth-b.offsetWidth)/2}
+function show(i,focus){
+ cur=i;
+ [...steps.children].forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
+ const s=STAGES[i],b=steps.children[i];
+ panel.setAttribute("aria-labelledby","tab"+i);
+ panel.classList.remove("panel-in");void panel.offsetWidth;panel.classList.add("panel-in");
+ panel.innerHTML=mediaFor("stage",i)+`<span class="badge">Stage ${i+1} of ${N} · ${s.d}</span><h3 style="font-size:1.8rem;margin-top:12px">${s.t}</h3><p>${s.s}</p><div class="two"><div><h4>What you do</h4><ul>${li(s.a)}</ul></div><div><h4>Common mistakes</h4><ul>${li(s.m)}</ul></div></div><div class="pn"><button class="btn ghost" id="prev" ${i?"":"disabled"}>← Previous</button><button class="btn" id="next" ${i<N-1?"":"disabled"}>Next stage →</button></div>`;
+ $("#prev").onclick=()=>show(cur-1);$("#next").onclick=()=>show(cur+1);
+ if(focus)b.focus();
+ center(steps,b);
+}
+STAGES.forEach((s,i)=>{const b=document.createElement("button");b.role="tab";b.id="tab"+i;b.setAttribute("aria-controls","panel");b.textContent=(i+1)+". "+s.t;b.onclick=()=>show(i);
+ b.onkeydown=e=>{let k=-1;if(e.key==="ArrowRight"||e.key==="ArrowDown")k=(i+1)%N;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")k=(i-1+N)%N;else if(e.key==="Home")k=0;else if(e.key==="End")k=N-1;if(k>=0){e.preventDefault();show(k,true)}};steps.append(b)});
+show(0);
+$("#graftList").innerHTML=GRAFT.map((g,i)=>`<li>${mediaFor("graft",i)}<h3>${g[0]}</h3><p style="margin:0" class="muted">${g[1]}</p></li>`).join("");
+$("#seasons").innerHTML=SEASONS.map((s,i)=>`<div class="card season rv"><span class="badge">${i+1}</span><h3 style="margin-top:10px">${s[0]}</h3><p class="muted">${s[1]}</p></div>`).join("");
+$("#toolGrid").innerHTML=TOOLS.map(t=>`<div class="card tool rv"><div class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${t[1]}"/></svg><img src="${esc(t[3])}" alt="${esc(t[0])}" loading="lazy" onerror="this.remove()"></div><div class="tb"><h3>${t[0]}</h3><p class="muted">${t[2]}</p></div></div>`).join("");
+$("#faqList").insertAdjacentHTML("beforeend",FAQ.map(f=>`<details class="rv"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join(""));
+const ld=document.createElement("script");ld.type="application/ld+json";
+ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:FAQ.map(f=>({"@type":"Question",name:f[0],acceptedAnswer:{"@type":"Answer",text:f[1]}}))});
+document.head.append(ld);
+
+/* ===== REVEAL, PROGRESS, ACTIVE NAV ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const bar=$("#progress");
+function prog(){const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+"%"}
+let tick=0;addEventListener("scroll",()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;prog()})},{passive:true});prog();
+const links=[...document.querySelectorAll("#nav a")],nav=$("#nav");
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{if(a.getAttribute("href")==="#"+e.target.id){a.setAttribute("aria-current","true");center(nav,a)}else a.removeAttribute("aria-current")})}),{rootMargin:"-40% 0px -55% 0px"});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)so.observe(t)});
+
+/* ===== HERO ===== */
+const h1=$("h1"),h1t=h1.textContent;h1.setAttribute("aria-label",h1t);h1.classList.add("hl");
+h1.innerHTML=h1t.split(" ").map((w,i)=>`<span style="--i:${i}" aria-hidden="true">${w}</span>`).join(" ");
+if(MEDIA.heroVideo){const v=$("#heroVid");v.onerror=()=>v.remove();v.onloadeddata=()=>{v.hidden=false};v.src=MEDIA.heroVideo;v.play().catch(()=>{})}
+
+/* ===== THEME ===== */
+const root=document.documentElement;
+try{const t=localStorage.getItem("hass-theme");if(t)root.dataset.theme=t}catch(e){}
+$("#theme").onclick=()=>{const dark=root.dataset.theme==="dark"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);
+ root.dataset.theme=dark?"light":"dark";try{localStorage.setItem("hass-theme",root.dataset.theme)}catch(e){}};
+
+/* ===== NEWSLETTER (front-end only) ===== */
+$("#news").onsubmit=e=>{e.preventDefault();const v=$("#email").value.trim();
+ $("#msg").textContent=/^\S+@\S+\.\S+$/.test(v)?"Thank you! You’re on the list. (Connect this form to your email service.)":"Please enter a valid email address."};
+</script>
+</body>
+</html>
