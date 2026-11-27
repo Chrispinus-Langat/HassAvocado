@@ -51,7 +51,21 @@ section{padding:72px 0}
 /* ===== 3. NAV + PROGRESS ===== */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:12px;height:64px}
-.logo{font-family:Georgia,serif;font-weight:700;text-decoration:none;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;text-decoration:none;white-space:nowrap}
+.logo-img{height:40px;width:auto;display:block}
+
+/* light logo shows by default; dark logo is hidden */
+.logo-dark{display:none}
+
+/* dark theme chosen with the toggle button */
+:root[data-theme="dark"] .logo-light{display:none}
+:root[data-theme="dark"] .logo-dark{display:block}
+
+/* dark theme from the visitor's system setting, unless they chose light with the toggle */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .logo-light{display:none}
+  :root:not([data-theme="light"]) .logo-dark{display:block}
+}
 nav{flex:1;overflow-x:auto;display:flex;gap:4px;scrollbar-width:none}
 nav a{padding:10px 12px;text-decoration:none;white-space:nowrap;border-radius:999px;font-size:.92rem;color:var(--muted)}
 nav a:hover{background:var(--line);color:var(--text)}
@@ -129,7 +143,11 @@ footer a{color:var(--flesh)}
 <div class="bgshow" id="bgshow" aria-hidden="true"></div>
 <header>
  <div class="wrap bar">
-  <a class="logo" href="#top">🥑 Hass Journey</a>
+  <a class="logo" href="#top" aria-label="Hass Journey, back to top">
+    <img src="media/image36.jpeg" alt="" class="logo-img logo-light" onerror="this.remove()">
+    <img src="media/image37.jpeg" alt="" class="logo-img logo-dark" onerror="this.remove()">
+    <span class="logo-text">Hass Journey</span>
+  </a>
   <nav aria-label="Main" id="nav">
    <a href="#meet">Meet the Hass</a><a href="#journey">Journey</a><a href="#graft">Grafting</a><a href="#year">Year</a><a href="#tools">Tools</a><a href="#facts">Facts</a><a href="#faq">FAQ</a>
   </nav>
@@ -142,9 +160,54 @@ footer a{color:var(--flesh)}
 <section class="hero">
  <div class="slides" id="heroShow" aria-hidden="true"></div>
  <video class="bgvid" id="heroVid" muted loop playsinline aria-hidden="true" hidden></video>
- <svg class="leaf" style="left:5%;top:16%" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21C3 9 11 3 21 3c0 10-6 18-18 18z" fill="#2E4A1F"/></svg>
- <svg class="leaf" style="right:8%;bottom:10%;animation-delay:-4s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21C3 9 11 3 21 3c0 10-6 18-18 18z" fill="#6d8a3a"/></svg>
- <div class="wrap">
+<!-- Leaf 1: large, deep green -->
+<svg class="leaf" style="left:5%;top:16%;rotate:-12deg" viewBox="0 0 100 64" aria-hidden="true">
+  <defs>
+    <linearGradient id="lf1" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2E4A1F"/>
+      <stop offset="1" stop-color="#4F7F2E"/>
+    </linearGradient>
+  </defs>
+  <!-- leaf body -->
+  <path d="M5 58C3 38 22 16 58 12C74 10 86 9 93 7C88 24 76 46 48 54C30 59 14 60 5 58Z" fill="url(#lf1)"/>
+  <!-- stem -->
+  <path d="M93 7L99 4" stroke="#2E4A1F" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <!-- midrib and veins -->
+  <g fill="none" stroke="#D6E6A0" stroke-linecap="round" opacity=".65">
+    <path d="M7 56Q48 32 91 8" stroke-width="1.6"/>
+    <g stroke-width=".9">
+      <path d="M22 47L16 36M22 47L30 54"/>
+      <path d="M36 40L32 27M36 40L44 49"/>
+      <path d="M50 33L48 21M50 33L58 42"/>
+      <path d="M64 25L64 15M64 25L72 33"/>
+      <path d="M78 17L80 10M78 17L84 22"/>
+    </g>
+  </g>
+</svg>
+
+<!-- Leaf 2: smaller, lighter green -->
+<svg class="leaf" style="right:8%;bottom:10%;rotate:25deg;animation-delay:-4s;width:72px" viewBox="0 0 100 64" aria-hidden="true">
+  <defs>
+    <linearGradient id="lf2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#5E8A33"/>
+      <stop offset="1" stop-color="#8FB339"/>
+    </linearGradient>
+  </defs>
+  <path d="M5 58C3 38 22 16 58 12C74 10 86 9 93 7C88 24 76 46 48 54C30 59 14 60 5 58Z" fill="url(#lf2)"/>
+  <path d="M93 7L99 4" stroke="#5E8A33" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <g fill="none" stroke="#F1F6C8" stroke-linecap="round" opacity=".65">
+    <path d="M7 56Q48 32 91 8" stroke-width="1.6"/>
+    <g stroke-width=".9">
+      <path d="M22 47L16 36M22 47L30 54"/>
+      <path d="M36 40L32 27M36 40L44 49"/>
+      <path d="M50 33L48 21M50 33L58 42"/>
+      <path d="M64 25L64 15M64 25L72 33"/>
+      <path d="M78 17L80 10M78 17L84 22"/>
+    </g>
+  </g>
+</svg>
+
+<div class="wrap">
   <div>
    <p class="eyebrow">The complete grower’s guide</p>
    <h1>From a single seed to a perfect Hass.</h1>
@@ -281,8 +344,14 @@ const FAQ=[["Can I grow a Hass from seed?","You can, but the tree will not be Ha
    Put files in a "media" folder next to this HTML file. Empty slot = animated illustration.
    hero / bg = slideshow image lists (add or remove as many as you like). */
 const MEDIA={
-  hero:["media/image1.jpeg","media/image10.jpeg","media/image12.jpeg","media/image7.jpeg"],   // hero slideshow
-  bg:["media/image20.jpg","media/image6.jpeg","media/image8.jpeg","media/image9.jpeg"],        // page-wide slideshow
+  hero:{
+    light:["media/image35.jpeg"],
+    dark:["media/image30.jpeg","media/image31.jpeg","media/image32.jpeg","media/image33.jpeg"]
+     },   // hero slideshow 
+  bg:{
+  light:["media/image35.jpeg"],   // shown in light mode
+  dark:["media/image6.jpeg"]     // shown in dark mode
+},      // page-wide slideshow
   heroVideo:"media/image2.mp4",   // optional hero video (hides itself if missing)
   stage:[
     {src:"media/image3.jpeg",alt:"Seed germination",credit:"Photo: Example"},
@@ -316,15 +385,33 @@ function mediaFor(k,i){const m=(MEDIA[k]||[])[i],fb=scene(EM[k][i],k+i);let h=fb
    :`<img class="kb" src="${src}" alt="${esc(m.alt||"")}" loading="lazy" onerror="this.outerHTML=decodeURIComponent('${encodeURIComponent(fb)}')">`}
  return `<figure class="media">${h}${m&&m.credit?`<figcaption>${esc(m.credit)}</figcaption>`:""}</figure>`}
 
-/* ===== SLIDESHOWS ===== */
-function slideshow(box,list,ms){
+ /* ===== SLIDESHOWS ===== */
+const timers={};
+function slideshow(id,list,ms){
+ const box=document.getElementById(id);
+ clearInterval(timers[id]);
  list=(list||[]).filter(Boolean);
  box.innerHTML=list.map((s,i)=>`<div class="sl${i?"":" on"}" style="background-image:url('${esc(s.trim())}')"></div>`).join("");
  const el=[...box.children];if(el.length<2)return;let k=0;
- setInterval(()=>{if(document.hidden)return;el[k].classList.remove("on");k=(k+1)%el.length;el[k].classList.add("on")},ms)}
-slideshow($("#bgshow")||document.getElementById("bgshow"),MEDIA.bg,9000);
-slideshow(document.getElementById("heroShow"),MEDIA.hero,6000);
+ timers[id]=setInterval(()=>{if(document.hidden)return;el[k].classList.remove("on");k=(k+1)%el.length;el[k].classList.add("on")},ms)}
 
+/* true when the page is currently in dark mode (manual choice first, then system setting) */
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches};
+
+/* pick the right list for the current theme; falls back to the light set if the dark set is empty.
+   A plain array also works, so one set can be shared by both themes. */
+function pick(set){if(Array.isArray(set))return set;const l=set.light||[],d=set.dark||[];return isDark()&&d.length?d:l}
+
+/* load both slideshows for the current theme */
+function loadShows(){
+ slideshow("bgshow",pick(MEDIA.bg),9000);      // page-wide background
+ slideshow("heroShow",pick(MEDIA.hero),6000);  // hero section
+}
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",loadShows);
+
+/* tool photos: try common extensions in turn, then give up and keep the icon */
+const EXT=["jpeg","jpg","png","webp"];
+function tryNext(img){const n=+img.dataset.n+1;if(n<EXT.length){img.dataset.n=n;img.src=img.dataset.base+"."+EXT[n]}else img.remove()}
 /* ===== RENDER ===== */
 function $(s){return document.querySelector(s)}
 const li=a=>a.map(x=>"<li>"+x+"</li>").join("");
@@ -370,9 +457,11 @@ if(MEDIA.heroVideo){const v=$("#heroVid");v.onerror=()=>v.remove();v.onloadeddat
 /* ===== THEME ===== */
 const root=document.documentElement;
 try{const t=localStorage.getItem("hass-theme");if(t)root.dataset.theme=t}catch(e){}
-$("#theme").onclick=()=>{const dark=root.dataset.theme==="dark"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);
- root.dataset.theme=dark?"light":"dark";try{localStorage.setItem("hass-theme",root.dataset.theme)}catch(e){}};
-
+loadShows();   // first load, after the saved theme is applied
+$("#theme").onclick=()=>{const dark=isDark();
+ root.dataset.theme=dark?"light":"dark";
+ try{localStorage.setItem("hass-theme",root.dataset.theme)}catch(e){}
+ loadShows();};   // swap both slideshows when the toggle is pressed
 /* ===== NEWSLETTER (front-end only) ===== */
 $("#news").onsubmit=e=>{e.preventDefault();const v=$("#email").value.trim();
  $("#msg").textContent=/^\S+@\S+\.\S+$/.test(v)?"Thank you! You’re on the list. (Connect this form to your email service.)":"Please enter a valid email address."};
