@@ -30,7 +30,7 @@ section{padding:72px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;transition:transform .25s,border-color .25s}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .grid>.card:hover{transform:translateY(-4px);border-color:var(--lime)}
-.band{background:radial-gradient(ellipse at 15% 0,color-mix(in srgb,var(--lime) 22%,transparent) 0,transparent 55%),linear-gradient(160deg,var(--band),color-mix(in srgb,var(--band) 70%,#000));color:var(--bandtext)}
+.band{background:radial-gradient(ellipse at 15% 0,color-mix(in srgb,var(--lime) 20%,transparent) 0,transparent 55%),linear-gradient(160deg,color-mix(in srgb,var(--band) 80%,transparent),color-mix(in srgb,#0d1a08 84%,transparent));color:var(--bandtext)}
 .band .eyebrow{color:var(--flesh)}.band .muted{color:#d7dfc0}
 .muted{color:var(--muted)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--accent);color:var(--onaccent);font:700 1rem inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer;transition:transform .2s;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 32%,transparent)}
@@ -42,7 +42,7 @@ section{padding:72px 0}
 /* ===== 2. PAGE-WIDE BACKGROUND SLIDESHOW ===== */
 .bgshow{position:fixed;inset:0;z-index:-1;overflow:hidden}
 .bgshow::after,.slides::after{content:"";position:absolute;inset:0}
-.bgshow::after{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.bgshow::after{background:color-mix(in srgb,var(--bg) 78%,transparent)}
 .slides{position:absolute;inset:0;z-index:0;overflow:hidden}
 .slides::after{background:linear-gradient(color-mix(in srgb,var(--bg) 72%,transparent),color-mix(in srgb,var(--bg) 88%,transparent) 70%,var(--bg))}
 .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.04);transition:opacity 1.6s,transform 10s linear}
@@ -149,6 +149,27 @@ footer li a{display:inline-block;padding:4px 0}
 .fbottom{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding-top:20px;font-size:.85rem}
 .fbottom p{margin:0;max-width:60ch}
 
+/* ===== DISEASES ===== */
+.rules{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:28px 0 8px}
+.rule{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 16px;font-size:.95rem}
+.rule b{flex:0 0 30px;height:30px;border-radius:50%;background:var(--flesh);color:#2B1D14;display:grid;place-items:center;font:700 .95rem Georgia,serif}
+.dfilter{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin:24px 0 8px;scrollbar-width:thin}
+.dfilter button{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--bandtext);cursor:pointer;font:inherit;font-size:.92rem}
+.dfilter button[aria-pressed="true"]{background:var(--flesh);color:#2B1D14;border-color:var(--flesh);font-weight:700}
+.dgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:12px}
+.dz{color:var(--text);display:flex;flex-direction:column;gap:10px;animation:rise .5s both}
+.dz h3{margin:0}
+.dz .cause{font-size:.85rem;font-style:italic;color:var(--muted);margin:0}
+.dz h4{margin:6px 0 4px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.dz p{margin:0}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sev{border-radius:999px;padding:2px 12px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.sev-high{background:#B2461C;color:#fff}
+.sev-med{background:#E7B64C;color:#2B1D14}
+.sev-low{background:var(--flesh);color:#2B1D14}
+.dtags{display:flex;flex-wrap:wrap;gap:6px}
+.dtags span{font-size:.75rem;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
 /* ===== 8. MOTION ===== */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
@@ -166,7 +187,7 @@ footer li a{display:inline-block;padding:4px 0}
     <span class="logo-text">Hass Journey</span>
   </a>
   <nav aria-label="Main" id="nav">
-   <a href="#meet">Meet the Hass</a><a href="#journey">Journey</a><a href="#graft">Grafting</a><a href="#year">Year</a><a href="#tools">Tools</a><a href="#facts">Facts</a><a href="#faq">FAQ</a>
+   <a href="#meet">Meet the Hass</a><a href="#journey">Journey</a><a href="#graft">Grafting</a><a href="#year">Year</a><a href="#facts">Facts</a><a href="#year">Year</a><a href="#diseases">Diseases</a><a href="#tools">Tools</a><a href="#faq">FAQ</a>
   </nav>
   <button id="theme" aria-label="Toggle light and dark theme">◐</button>
  </div>
@@ -278,6 +299,19 @@ footer li a{display:inline-block;padding:4px 0}
  </div>
 </section>
 
+<section id="diseases" class="band">
+ <div class="wrap">
+  <p class="eyebrow">Plant health</p>
+  <h2>Common diseases, stage by stage</h2>
+  <p class="muted read">Most avocado losses are prevented, not cured. Use the filter to see what threatens your trees at each stage, what to look for, and how to stop it early.</p>
+  <div class="rules" id="rules"></div>
+  <div class="dfilter" id="dfilter" role="group" aria-label="Filter diseases by growth stage"></div>
+  <p class="muted" id="dcount" role="status" aria-live="polite" style="margin:0"></p>
+  <div class="dgrid" id="dgrid"></div>
+  <div class="safety" style="color:var(--text)"><b>Confirm before you treat.</b> Symptoms overlap with nutrient problems, sunburn and water stress. Have your local extension officer or a plant clinic confirm the cause first. Use only products registered in your country, follow the label, and respect pre-harvest intervals.</div>
+ </div>
+</section>
+
 <section id="tools">
  <div class="wrap">
   <p class="eyebrow">Tools and inputs</p>
@@ -292,10 +326,18 @@ footer li a{display:inline-block;padding:4px 0}
   <p class="eyebrow">Quick facts</p>
   <h2>Numbers to plan with</h2>
   <div class="grid">
-   <div class="card fact rv"><b>3–5</b>years to first fruit (grafted trees)</div>
-   <div class="card fact rv"><b>100–280</b>trees per hectare, by spacing</div>
+   <div class="card fact rv"><b>3–5 yrs</b>to first fruit (grafted trees)</div>
+   <div class="card fact rv"><b>20–40 yrs</b>typical productive lifespan</div>
+   <div class="card fact rv"><b>8–12 months</b>from flowering to harvest</div>
+   <div class="card fact rv"><b>A-type</b>flowering: female in the morning, male the next afternoon</div>
+   <div class="card fact rv"><b>100–280</b>fruits per mature tree</div>
+   <div class="card fact rv"><b>150–300 g</b>average fruit weight</div>
    <div class="card fact rv"><b>8–20 t</b>per hectare once mature</div>
-   <div class="card fact rv"><b>Thirsty</b>water use is high: ask locally for your climate</div>
+   <div class="card fact rv"><b>5×5 m</b>common start spacing (400 trees/ha), often thinned to 100–280 trees/ha</div>
+   <div class="card fact rv"><b>1,000–2,100 m</b>typical altitude in the tropics, check locally</div>
+   <div class="card fact rv"><b>20–25 °C</b>ideal, tolerates about 15–30 °C</div>
+   <div class="card fact rv"><b>pH 5.5–6.5</b>ideal soil, tolerates up to 7.0</div>
+   <div class="card fact rv"><b>High</b>water need: regular irrigation, ask locally for your climate</div>
   </div>
   <p class="muted" style="margin-top:14px;font-size:.9rem">All figures are typical and vary by region, variety management and climate. They are guides, not guarantees.</p>
  </div>
@@ -369,10 +411,13 @@ footer li a{display:inline-block;padding:4px 0}
   <p>© <span id="yr"></span> Hass Journey. Build and Reviewed by Chrispinus Langat.</p>
   <p>General guidance only: follow local agronomic advice and always read pesticide labels. Photo credits: [add here].</p>
   <a href="#top">Back to top ↑</a>
+  
  </div>
 </footer>
+
 <script>
 /* ===== DATA ===== */
+$("#yr").textContent=new Date().getFullYear();
 const STAGES=[
 {t:"Seed & rootstock",d:"6–8 weeks to germinate",s:"Rootstock seeds give the tree its roots. A Hass seed will not grow a Hass tree, because seedlings vary widely, so the seed is only a base for grafting.",a:["Use fresh seed from healthy, disease-tolerant rootstock trees","Wash off flesh and sow with the pointed end up","Use clean, well-drained media","Ask your nursery for Phytophthora-tolerant rootstocks"],m:["Letting seed dry out","Using seed from unhealthy trees","Assuming the seedling will bear Hass fruit"]},
 {t:"Nursery",d:"6–12 months",s:"Seedlings need steady moisture, partial shade and clean media to grow strong, disease-free roots.",a:["Water little and often, never soggy","Give 30–50% shade at first","Harden off by gradually adding sun","Keep the nursery clean and pest-free"],m:["Overwatering","Bags that let roots coil","Skipping hardening off"]},
@@ -414,25 +459,25 @@ const MEDIA={
 },      // page-wide slideshow
   heroVideo:"media/image2.mp4",   // optional hero video (hides itself if missing)
   stage:[
-    {src:"media/image3.jpeg",alt:"Seed germination",credit:"Photo: Example"},
-    {src:"media/image4.jpeg",alt:"Nursery seedlings",credit:"Photo: Example"},
-    {src:"media/image5.jpeg",alt:"Grafting process",credit:"Photo: Example"},
-    {src:"media/image6.jpeg",alt:"Site and soil",credit:"Photo: Example"},
-    {src:"media/image7.jpeg",alt:"Planting avocado tree",credit:"Photo: Example"},
-    {src:"media/image8.jpeg",alt:"Irrigation system",credit:"Photo: Example"},
-    {src:"media/image9.jpeg",alt:"Pruning canopy",credit:"Photo: Example"},
-    {src:"media/image10.jpeg",alt:"Flowering avocado",credit:"Photo: Example"},
-    {src:"media/image11.jpeg",alt:"Pest scouting",credit:"Photo: Example"},
-    {src:"media/image12.jpeg",alt:"Harvesting avocados",credit:"Photo: Example"},
-    {src:"media/image13.jpeg",alt:"Post-harvest packing",credit:"Photo: Example"}
+    {src:"media/image3.jpeg",alt:"Seed germination"},
+    {src:"media/image4.jpeg",alt:"Nursery seedlings"},
+    {src:"media/image5.jpeg",alt:"Grafting process"},
+    {src:"media/image6.jpeg",alt:"Site and soil"},
+    {src:"media/image7.jpeg",alt:"Planting avocado tree"},
+    {src:"media/image8.jpeg",alt:"Irrigation system"},
+    {src:"media/image9.jpeg",alt:"Pruning canopy"},
+    {src:"media/image10.jpeg",alt:"Flowering avocado"},
+    {src:"media/image11.jpeg",alt:"Pest scouting"},
+    {src:"media/image12.jpeg",alt:"Harvesting avocados"},
+    {src:"media/image13.jpeg",alt:"Post-harvest packing"}
   ],
   graft:[
-    {src:"media/image14.jpeg",alt:"Select scion wood",credit:"Photo: Example"},
-    {src:"media/image15.jpeg",alt:"Prepare rootstock",credit:"Photo: Example"},
-    {src:"media/image16.jpeg",alt:"Cut the scion",credit:"Photo: Example"},
-    {src:"media/image17.jpeg",alt:"Join scion and rootstock",credit:"Photo: Example"},
-    {src:"media/image18.jpeg",alt:"Wrap the graft",credit:"Photo: Example"},
-    {src:"media/image19.jpeg",alt:"Aftercare and check",credit:"Photo: Example"}
+    {src:"media/image14.jpeg",alt:"Select scion wood"},
+    {src:"media/image15.jpeg",alt:"Prepare rootstock"},
+    {src:"media/image16.jpeg",alt:"Cut the scion"},
+    {src:"media/image17.jpeg",alt:"Join scion and rootstock"},
+    {src:"media/image18.jpeg",alt:"Wrap the graft"},
+    {src:"media/image19.jpeg",alt:"Aftercare and check"}
   ]
 };
 const EM={stage:["🌱","🪴","✂️","⛰️","🕳️","💧","🌿","🐝","🔍","🧺","📦"],graft:["🌳","🔪","📐","🔗","🎞️","👀"]};
@@ -513,6 +558,35 @@ links.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)so
 const h1=$("h1"),h1t=h1.textContent;h1.setAttribute("aria-label",h1t);h1.classList.add("hl");
 h1.innerHTML=h1t.split(" ").map((w,i)=>`<span style="--i:${i}" aria-hidden="true">${w}</span>`).join(" ");
 if(MEDIA.heroVideo){const v=$("#heroVid");v.onerror=()=>v.remove();v.onloadeddata=()=>{v.hidden=false};v.src=MEDIA.heroVideo;v.play().catch(()=>{})}
+
+/* ===== DISEASES ===== */
+const DSTAGES=[["all","All stages"],["nursery","Seed, nursery & grafting"],["young","Young trees"],["orchard","Mature orchard"],["flower","Flowering & set"],["fruit","Fruit growth"],["post","Post-harvest"]];
+const DRULES=["Drainage first. Most fatal avocado disease starts in wet soil.","Start clean. Use certified nursery trees and tested budwood only.","Sanitise tools, boots, bins and vehicles, especially between blocks.","Scout weekly and photograph early signs. Get a diagnosis before treating.","Water and feed to need, because stressed trees get sick first.","Use only locally registered products, follow labels, and rotate active ingredients as advised."];
+const DISEASES=[
+{n:"Phytophthora root rot",c:"Phytophthora cinnamomi (water mould)",sev:"High",st:["nursery","young","orchard"],sy:"Yellowing, small wilting leaves, a thin canopy and dieback. Feeder roots turn dark, brittle and sparse.",p:["Plant on mounds in well-drained soil and never let water stand","Buy certified, disease-free trees on tolerant rootstock","Water by need, not routine, and mulch clear of the trunk","Clean boots, tools and wheels when moving from sick to healthy blocks","Remove dying trees early and ask your adviser about registered treatments"]},
+{n:"Damping-off",c:"Pythium and Rhizoctonia (soil fungi)",sev:"High",st:["nursery"],sy:"Seedlings rot at soil level, fall over and die. Seed may also fail to germinate.",p:["Use clean, pasteurised, free-draining media","Disinfect trays, bags and benches between batches","Sow fresh seed and do not plant too deep","Water lightly in the morning and keep good airflow","Bin collapsed seedlings together with their media"]},
+{n:"Avocado sunblotch",c:"Avocado sunblotch viroid (ASBVd)",sev:"High",st:["nursery","orchard"],sy:"Yellow or red streaks and sunken blotches on fruit, streaked twigs, cracked bark and poor yield. Some trees show no signs.",p:["Use only certified, tested seed and budwood","Disinfect knives and secateurs between every tree","Never take seed or scions from trees of unknown health","Remove and destroy confirmed trees, as there is no cure","Buy only from registered nurseries"]},
+{n:"Verticillium wilt",c:"Verticillium dahliae (soil fungus)",sev:"Medium",st:["young","orchard"],sy:"Sudden wilting and death of one branch or one side of the tree. Cut wood shows dark staining.",p:["Check the field's crop history and avoid land recently under tomato, potato or cotton","Avoid water and nutrient stress that weakens trees","Prune out affected limbs well below the stain, in dry weather","Use clean tools and keep host weeds under control"]},
+{n:"Stem canker & dieback",c:"Botryosphaeria / Dothiorella group (fungi)",sev:"Medium",st:["young","orchard"],sy:"Cankers on trunk and branches with oozing, dieback of shoots and sometimes stem-end rot in fruit.",p:["Protect trunks from sunburn and wounds, for example with whitewash","Prune in dry weather and cut back to healthy wood","Burn or bury dead wood away from the orchard","Keep trees well watered and fed to avoid stress","Disinfect tools between trees"]},
+{n:"Armillaria root rot",c:"Armillaria species (root-rotting fungus)",sev:"Medium",st:["young","orchard"],sy:"Patchy decline, yellowing and dieback. White fungal sheets under the bark at the base and honey-coloured mushrooms in wet weather.",p:["Remove stumps and large roots when clearing forest or old orchard land","Avoid planting where the disease is known","Do not wound roots or pile soil against trunks","Remove infected trees and isolate the spot to stop spread"]},
+{n:"Anthracnose",c:"Colletotrichum species (fungus)",sev:"High",st:["flower","fruit","post"],sy:"Blossom blight and leaf spots in wet weather. Infection hides in young fruit, then shows as black, sunken spots and rot as fruit ripens.",p:["Prune for an open canopy so leaves dry quickly","Remove dead twigs, old flowers and mummified fruit","Follow a locally advised protective programme in wet flowering seasons","Pick in dry weather and handle fruit gently","Cool fruit quickly and keep the cold chain unbroken"]},
+{n:"Cercospora spot",c:"Pseudocercospora purpurea (fungus)",sev:"Medium",st:["orchard","fruit"],sy:"Small brown, angular spots on leaves. On fruit, raised dark specks that can crack and downgrade the crop.",p:["Improve airflow and avoid overhead irrigation","Clear fallen leaves and fruit","Keep trees well fed so leaves stay healthy","Time protective sprays for early fruit set, as local advice suggests","Scout regularly and record spot levels"]},
+{n:"Avocado scab",c:"Sphaceloma perseae (fungus)",sev:"Medium",st:["flower","fruit"],sy:"Raised, corky brown patches on young fruit, and spots on leaves and twigs, mainly after wet, humid spells.",p:["Prune for light and airflow","Avoid wetting the canopy late in the day","Protect young fruit in wet periods as local advisers recommend","Clear infected twigs and fallen debris"]},
+{n:"Stem-end rot",c:"Botryosphaeriaceae, Lasiodiplodia, Diaporthe (fungi)",sev:"High",st:["fruit","post"],sy:"Rot starts at the stalk end and spreads inside, often only after ripening, leaving brown, soft flesh.",p:["Clip fruit with a short stalk and never pull","Keep dead wood out of the canopy and orchard","Use clean, sanitised bins, knives and packing lines","Never pick wet fruit or leave it in the sun","Cool quickly and ripen under controlled conditions"]},
+{n:"Sooty mould",c:"Fungi growing on insect honeydew",sev:"Low",st:["orchard","fruit"],sy:"A black, sooty film on leaves and fruit, usually where scale, aphids or whiteflies are feeding.",p:["Control the sap-sucking insects, not just the mould","Manage ants that protect honeydew producers","Protect natural enemies and avoid broad-spectrum sprays","Scout colonies weekly and act early"]}
+];
+const SEVC={High:"high",Medium:"med",Low:"low"},DLAB=Object.fromEntries(DSTAGES);
+let dsel="all";
+function renderDiseases(){
+ const list=DISEASES.filter(d=>dsel==="all"||d.st.includes(dsel));
+ $("#dgrid").innerHTML=list.map(d=>`<article class="card dz"><div class="dtop"><h3>${d.n}</h3><span class="sev sev-${SEVC[d.sev]}">${d.sev} risk</span></div><p class="cause">${d.c}</p><div class="dtags">${d.st.map(s=>`<span>${DLAB[s]}</span>`).join("")}</div><div><h4>What you see</h4><p>${d.sy}</p></div><div><h4>How to prevent it</h4><ul>${li(d.p)}</ul></div></article>`).join("");
+ $("#dcount").textContent=`Showing ${list.length} of ${DISEASES.length} diseases`+(dsel==="all"?"":` for: ${DLAB[dsel]}`);
+ [...$("#dfilter").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===dsel));
+}
+$("#rules").innerHTML=DRULES.map((r,i)=>`<div class="rule"><b>${i+1}</b><span>${r}</span></div>`).join("");
+$("#dfilter").innerHTML=DSTAGES.map(s=>`<button type="button" data-k="${s[0]}">${s[1]}</button>`).join("");
+$("#dfilter").onclick=e=>{const b=e.target.closest("button");if(b){dsel=b.dataset.k;renderDiseases()}};
+renderDiseases();
 
 /* ===== THEME ===== */
 const root=document.documentElement;
